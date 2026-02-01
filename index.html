@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💘</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffe6eb;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .box {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+      position: relative;
+      width: 420px;
+      height: 340px;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 30px;
+      min-height: 70px;
+      font-size: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 16px 32px;
+      font-size: 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    #yes {
+      background-color: #b93850;
+      color: white;
+      z-index: 2;
+    }
+
+    #no {
+      background-color: #999;
+      color: white;
+      position: relative; /* normal at first */
+      z-index: 1;
+    }
+
+    #gif {
+      display: none;
+      margin-top: 20px;
+    }
+
+    img {
+      width: 260px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1 id="question">Will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+      <button id="yes">Yes 💕</button>
+      <button id="no">No 🙃</button>
+    </div>
+
+    <div id="gif">
+      <h2>You knew this was inevitable 😌💘</h2>
+      <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      "Are you sure? 🥺",
+      "Like… REALLY sure? 😭",
+      "What if I bring snacks? 🍫",
+      "What if I bring flowers? 🌸",
+      "We’d be cute though 👀",
+      "Still trying? 😂",
+      "This is getting awkward 😈",
+      "Yeah… it’s a yes 💍"
+    ];
+
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const questionText = document.getElementById("question");
+    const gif = document.getElementById("gif");
+    const box = document.querySelector(".box");
+
+    let chaosActivated = false;
+    let questionIndex = 0;
+    let yesScale = 1;
+
+    function activateChaos() {
+      if (!chaosActivated) {
+        chaosActivated = true;
+        noBtn.style.position = "absolute";
+      }
+    }
+
+    function moveNoButton() {
+      const maxX = box.clientWidth - noBtn.offsetWidth;
+      const maxY = box.clientHeight - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function handleNoAttempt() {
+      activateChaos();
+
+      // 🔁 LOOP QUESTIONS
+      questionText.textContent = questions[questionIndex];
+      questionIndex = (questionIndex + 1) % questions.length;
+
+      // 🏃‍♂️ Move NO
+      moveNoButton();
+
+      // 📈 YES keeps growing forever
+      yesScale += 0.12;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener("mouseover", handleNoAttempt);
+    noBtn.addEventListener("click", handleNoAttempt);
+
+    yesBtn.addEventListener("click", () => {
+      questionText.textContent = "YAY!! 💖 You’re my Valentine!";
+      gif.style.display = "block";
+      noBtn.style.display = "none";
+      yesBtn.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
